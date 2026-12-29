@@ -18,3 +18,10 @@ The supplied starter and requested configuration were reviewed. Runtime checks a
 2. Kubernetes rollout status for `db`, `api`, and `gateway`.
 3. Successful `/health` and `/version` responses through the gateway, including an API request without the required key returning 401.
 4. A successful ticket creation and listing request.
+
+## Runtime verification (2026-12-29)
+
+Setup and environment checks passed in the Codespace.
+Kubernetes API and gateway deployments rolled out successfully.
+Private gateway checks returned HTTP 200; API version returned 2.0.0.
+The instructor image archive and setup files were not committed.

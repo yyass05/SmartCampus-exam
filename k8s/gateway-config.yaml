@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gateway-config
+  namespace: exam
+data:
+  default.conf: |
+    server {
+      listen 80;
+      location = /gateway/health {
+        return 200 "ok\n";
+      }
+      location /api/ {
+        if ($http_x_api_key != "campus-key") {
+          return 401;
+        }
+        proxy_pass http://api:5000/;
+      }
+      location / {
+        return 404;
+      }
+    }
